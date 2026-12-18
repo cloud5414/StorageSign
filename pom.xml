@@ -1,17 +1,17 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://<scrubbed-url-domain>/POM/4.0.0"
+         xmlns:xsi="http://<scrubbed-url-domain>/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://<scrubbed-url-domain>/POM/4.0.0
+         http://<scrubbed-url-domain>/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>wacky</groupId>
     <artifactId>StorageSign</artifactId>
-    <version>2.1.1</version>
+    <version>2.1.2</version>
     <packaging>jar</packaging>
     <name>StorageSign</name>
 
-    <!-- ▼ Java 25設定 -->
+    <!-- Java 25 -->
     <properties>
         <lombok.version>1.18.46</lombok.version>
         <maven.compiler.release>25</maven.compiler.release>
@@ -21,11 +21,11 @@
     <repositories>
         <repository>
             <id>spigotmc</id>
-            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots</url>
+            <url>https://<scrubbed-url-domain>/nexus/content/repositories/snapshots</url>
         </repository>
         <repository>
             <id>papermc</id>
-            <url>https://repo.papermc.io/repository/maven-public/</url>
+            <url>https://<scrubbed-url-domain>/repository/maven-public/</url>
         </repository>
     </repositories>
 
@@ -38,14 +38,10 @@
         </resources>
 
         <plugins>
-
-            <!-- ✅ Java25対応（重要） -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-
-
                 <configuration>
                     <source>25</source>
                     <target>25</target>
@@ -60,7 +56,6 @@
                 </configuration>
             </plugin>
 
-            <!-- ✅ 最新化 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -68,7 +63,6 @@
                 <configuration>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
-
                 <executions>
                     <execution>
                         <id>copy-files-on-build</id>
@@ -92,7 +86,6 @@
                 </executions>
             </plugin>
 
-            <!-- ✅ 最新化 -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>properties-maven-plugin</artifactId>
@@ -104,25 +97,20 @@
                             <goal>read-project-properties</goal>
                         </goals>
                         <configuration>
-                            <files>
-                                project.properties
-                            </files>
+                            <files>project.properties</files>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
 
-            <!-- ✅ JUnit5用 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
-
         </plugins>
     </build>
 
-    <!-- ✅ JUnit BOM 維持OK -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -136,22 +124,19 @@
     </dependencyManagement>
 
     <dependencies>
-
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>[26.2.build,)</version>
+            <version>[26.3.build,)</version>
             <scope>provided</scope>
         </dependency>
 
-        <!-- Test -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Log4j 更新 -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
@@ -163,7 +148,6 @@
             <version>2.24.3</version>
         </dependency>
 
-        <!-- Lombok（Java25対応） -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -171,13 +155,10 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- そのまま -->
         <dependency>
             <groupId>com.github.teruteru128</groupId>
             <artifactId>logger</artifactId>
             <version>1.1.2</version>
         </dependency>
-
     </dependencies>
-
 </project>
