@@ -43,6 +43,13 @@ jobs:
       - name: Verify logger dependency is installed
         run: test -f "$HOME/.m2/repository/com/github/teruteru128/logger/1.1.2/logger-1.1.2.jar"
 
+      - name: Create CI project.properties
+        working-directory: StorageSign
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/storagesign-plugin-output"
+          printf 'RESOURCE-PATH=%s\n' "$RUNNER_TEMP/storagesign-plugin-output" > project.properties
+
       - name: Build and test StorageSign
         working-directory: StorageSign
         run: mvn --batch-mode --no-transfer-progress clean verify
