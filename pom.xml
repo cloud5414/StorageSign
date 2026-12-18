@@ -1,37 +1,13 @@
 <project>
   <modelVersion>4.0.0</modelVersion>
-  <groupId>wacky</groupId>
-  <artifactId>StorageSign</artifactId>
-  <version>2.1.2</version>
-  <packaging>jar</packaging>
-  <name>StorageSign</name>
-  <properties>
-    <lombok.version>1.18.46</lombok.version>
-    <maven.compiler.release>25</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <paper.host>repo.papermc.io</paper.host>
-    <spigot.host>hub.spigotmc.org</spigot.host>
-  </properties>
-  <repositories>
-    <repository><id>spigotmc</id><url><scrubbed-url-domain></url></repository>
-    <repository><id>papermc</id><url><scrubbed-url-domain></url></repository>
-  </repositories>
-  <build>
-    <resources><resource><directory>src/main/resources</directory><filtering>true</filtering></resource></resources>
-    <plugins>
-      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><release>${maven.compiler.release}</release><encoding>${project.build.sourceEncoding}</encoding><annotationProcessorPaths><path><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version></path></annotationProcessorPaths></configuration></plugin>
-      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version><configuration><encoding>${project.build.sourceEncoding}</encoding></configuration><executions><execution><id>copy-files-on-build</id><phase>package</phase><goals><goal>copy-resources</goal></goals><configuration><outputDirectory>${RESOURCE-PATH}</outputDirectory><resources><resource><directory>${basedir}/target</directory><includes><include>${project.artifactId}-${project.version}.jar</include></includes><filtering>false</filtering></resource></resources></configuration></execution></executions></plugin>
-      <plugin><groupId>org.codehaus.mojo</groupId><artifactId>properties-maven-plugin</artifactId><version>1.2.1</version><executions><execution><phase>initialize</phase><goals><goal>read-project-properties</goal></goals><configuration><files>project.properties</files></configuration></execution></executions></plugin>
-      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
-    </plugins>
-  </build>
+  <groupId>wacky</groupId><artifactId>StorageSign</artifactId><version>2.1.2</version><packaging>jar</packaging><name>StorageSign</name>
+  <properties><lombok.version>1.18.46</lombok.version><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><repo.scheme>https</repo.scheme><paper.host>repo.papermc.io</paper.host><spigot.host>hub.spigotmc.org</spigot.host></properties>
+  <repositories><repository><id>spigotmc</id><url>${repo.scheme}://${spigot.host}/nexus/content/repositories/snapshots</url></repository><repository><id>papermc</id><url>${repo.scheme}://${paper.host}/repository/maven-public/</url></repository></repositories>
+  <build><resources><resource><directory>src/main/resources</directory><filtering>true</filtering></resource></resources><plugins>
+  <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><release>${maven.compiler.release}</release><encoding>${project.build.sourceEncoding}</encoding><annotationProcessorPaths><path><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version></path></annotationProcessorPaths></configuration></plugin>
+  <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version><configuration><encoding>${project.build.sourceEncoding}</encoding></configuration><executions><execution><id>copy-files-on-build</id><phase>package</phase><goals><goal>copy-resources</goal></goals><configuration><outputDirectory>${RESOURCE-PATH}</outputDirectory><resources><resource><directory>${basedir}/target</directory><includes><include>${project.artifactId}-${project.version}.jar</include></includes><filtering>false</filtering></resource></resources></configuration></execution></executions></plugin>
+  <plugin><groupId>org.codehaus.mojo</groupId><artifactId>properties-maven-plugin</artifactId><version>1.2.1</version><executions><execution><phase>initialize</phase><goals><goal>read-project-properties</goal></goals><configuration><files>project.properties</files></configuration></execution></executions></plugin>
+  <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin></plugins></build>
   <dependencyManagement><dependencies><dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.10.2</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
-  <dependencies>
-    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>[26.3.build,)</version><scope>provided</scope></dependency>
-    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
-    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.25.4</version></dependency>
-    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.24.3</version></dependency>
-    <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><scope>provided</scope></dependency>
-    <dependency><groupId>com.github.teruteru128</groupId><artifactId>logger</artifactId><version>1.1.2</version></dependency>
-  </dependencies>
+  <dependencies><dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>[26.3.build,)</version><scope>provided</scope></dependency><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency><dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.25.4</version></dependency><dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.24.3</version></dependency><dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><scope>provided</scope></dependency><dependency><groupId>com.github.teruteru128</groupId><artifactId>logger</artifactId><version>1.1.2</version></dependency></dependencies>
 </project>
