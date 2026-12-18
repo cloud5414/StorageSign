@@ -1,23 +1,17 @@
 <project xmlns="http://<scrubbed-url-domain>/POM/4.0.0"
          xmlns:xsi="http://<scrubbed-url-domain>/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://<scrubbed-url-domain>/POM/4.0.0
-         http://<scrubbed-url-domain>/xsd/maven-4.0.0.xsd">
-
+         xsi:schemaLocation="http://<scrubbed-url-domain>/POM/4.0.0 http://<scrubbed-url-domain>/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>wacky</groupId>
     <artifactId>StorageSign</artifactId>
     <version>2.1.2</version>
     <packaging>jar</packaging>
     <name>StorageSign</name>
-
-    <!-- Java 25 -->
     <properties>
         <lombok.version>1.18.46</lombok.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
     <repositories>
         <repository>
             <id>spigotmc</id>
@@ -28,7 +22,6 @@
             <url>https://<scrubbed-url-domain>/repository/maven-public/</url>
         </repository>
     </repositories>
-
     <build>
         <resources>
             <resource>
@@ -36,15 +29,13 @@
                 <filtering>true</filtering>
             </resource>
         </resources>
-
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>25</source>
-                    <target>25</target>
+                    <release>${maven.compiler.release}</release>
                     <encoding>${project.build.sourceEncoding}</encoding>
                     <annotationProcessorPaths>
                         <path>
@@ -55,7 +46,6 @@
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -67,17 +57,13 @@
                     <execution>
                         <id>copy-files-on-build</id>
                         <phase>package</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
+                        <goals><goal>copy-resources</goal></goals>
                         <configuration>
                             <outputDirectory>${RESOURCE-PATH}</outputDirectory>
                             <resources>
                                 <resource>
                                     <directory>${basedir}/target</directory>
-                                    <includes>
-                                        <include>${project.artifactId}-${project.version}.jar</include>
-                                    </includes>
+                                    <includes><include>${project.artifactId}-${project.version}.jar</include></includes>
                                     <filtering>false</filtering>
                                 </resource>
                             </resources>
@@ -85,7 +71,6 @@
                     </execution>
                 </executions>
             </plugin>
-
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>properties-maven-plugin</artifactId>
@@ -93,16 +78,11 @@
                 <executions>
                     <execution>
                         <phase>initialize</phase>
-                        <goals>
-                            <goal>read-project-properties</goal>
-                        </goals>
-                        <configuration>
-                            <files>project.properties</files>
-                        </configuration>
+                        <goals><goal>read-project-properties</goal></goals>
+                        <configuration><files>project.properties</files></configuration>
                     </execution>
                 </executions>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -110,7 +90,6 @@
             </plugin>
         </plugins>
     </build>
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -122,7 +101,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <dependencies>
         <dependency>
             <groupId>io.papermc.paper</groupId>
@@ -130,13 +108,11 @@
             <version>[26.3.build,)</version>
             <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
@@ -147,14 +123,12 @@
             <artifactId>log4j-api</artifactId>
             <version>2.24.3</version>
         </dependency>
-
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>com.github.teruteru128</groupId>
             <artifactId>logger</artifactId>
