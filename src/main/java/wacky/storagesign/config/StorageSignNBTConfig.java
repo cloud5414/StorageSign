@@ -13,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
+import wacky.storagesign.StorageSignCore;
 
 /**
  * key.config用セットアップクラス.
@@ -50,8 +51,16 @@ public class StorageSignNBTConfig {
   /**
    * デフォルトのConfigファイルの保存.
    */
+  private void trace(String message) {
+    if (plugin instanceof StorageSignCore core && core.logger != null) {
+      core.logger.trace(message);
+    }
+  }
+
   public void saveDefaultConfig() {
+    trace("NBT saveDefaultConfig path=" + configFile.getAbsolutePath() + ", exists=" + configFile.exists());
     if (!configFile.exists()) {
+      trace("NBT saveDefaultConfig: save requested");
       saveConfig();
     }
   }
@@ -60,10 +69,13 @@ public class StorageSignNBTConfig {
    * Configファイルの再読み込み.
    */
   public void reloadConfig() {
+    trace("NBT reloadConfig start path=" + configFile.getAbsolutePath() + ", exists=" + configFile.exists());
     config = YamlConfiguration.loadConfiguration(configFile);
+    trace("NBT reloadConfig complete entries=" + config.getMapList("ominusBunner").size());
 
     final InputStream defConfigStream = plugin.getResource(file);
     if (defConfigStream == null) {
+      trace("NBT reloadConfig: no embedded resource");
       return;
     }
 
@@ -80,29 +92,35 @@ public class StorageSignNBTConfig {
     return config;
   }
   public void saveConfig() {
+    trace("NBT saveConfig called path=" + configFile.getAbsolutePath() + ", exists=" + configFile.exists());
     if (config == null) {
       return;
     }
     try {
       getConfig().save(configFile);
+      trace("NBT saveConfig completed");
     } catch (IOException ex) {
       plugin.getLogger().log(Level.SEVERE, "Could not save config to " + configFile, ex);
     }
   }
 
   public void init(){
+    trace("NBT init start path=" + configFile.getAbsolutePath() + ", exists=" + configFile.exists());
     config = this.getConfig();
     config.options().copyDefaults(true);
     // 特性上、何度も上書き処理を走らせたくないため、上書き制御付きのdefaultConfigを呼ぶ
     // このファイル自体は子のプラグインでは利用せず、StorageSignでのみ使用
     this.saveDefaultConfig();
+    trace("NBT init complete");
   }
 
   public String getOminousBannerNBT(String version){
     List<Map<?, ?>> l = (List<Map<?, ?>>) config.getMapList("ominusBunner");
     List<Map<String, String>> list = (List<Map<String, String>>) (List<?>) l;
 
-    return extractNbtForVersion(l, version).orElse("");
+    Optional<String> result = extractNbtForVersion(l, version);
+    trace("NBT lookup version=" + version + ", entries=" + l.size() + ", found=" + result.isPresent());
+    return result.orElse("");
   }
 
   private static Optional<String> extractNbtForVersion(List<Map<?, ?>> rawList, String version) {
