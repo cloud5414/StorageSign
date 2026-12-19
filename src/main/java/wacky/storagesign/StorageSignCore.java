@@ -169,8 +169,18 @@ public class StorageSignCore extends JavaPlugin implements Listener {
     version = version.replaceFirst("\\.build\\.\\d+$", "");
     String nbt = ssConfigClass.getOminousBannerNBT(version);
 
-    // バナーデバッグが入ってる場合は、アイテムスタックを設定しない
-    if(!ConfigLoader.getBannerDebug()) {
+    // デバッグ時は未登録バージョンでも起動し、旗のシリアライズデータを採取する。
+    // 通常モードではデータ欠落を明示的に失敗させ、互換性を推測して補完しない。
+    if (ConfigLoader.getBannerDebug()) {
+      logger.info("Ominous banner debug mode enabled for Minecraft " + version
+          + "; stored NBT validation is skipped.");
+    } else {
+      if (nbt == null || nbt.isBlank()) {
+        throw new IllegalStateException(
+            "Missing ominous banner NBT for Minecraft " + version
+                + " in storageSignNBT.yml (ominusBunner). "
+                + "Set banner-debug: true only to collect new version data.");
+      }
       ItemStack banner = new ItemStack(Material.WHITE_BANNER);
 
       BannerMeta meta = (BannerMeta) banner.getItemMeta();
